@@ -1,6 +1,6 @@
 
 services:
-  ui:
+  frontend:
     build: ./Frontend
     container_name: frontend-container
     ports:
@@ -12,10 +12,10 @@ services:
     container_name: mysql-container
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_ROOT_PASSWORD: pkd@123
       MYSQL_DATABASE: test
       MYSQL_USER: parbhat
-      MYSQL_PASSWORD: 1234567
+      MYSQL_PASSWORD: 123456
     # ports:
     #   - "3306:3306"
   backend:
