@@ -1,0 +1,27 @@
+
+services:
+  ui:
+    build: ./Frontend
+    container_name: frontend-container
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+  database:
+    image: mysql:8.4
+    container_name: mysql-container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: test
+      MYSQL_USER: parbhat
+      MYSQL_PASSWORD: 1234567
+    # ports:
+    #   - "3306:3306"
+  backend:
+    build: ./Backend
+    container_name: backend-container
+    ports:
+      - "5000:5000"
+    depends_on:
+      - database
